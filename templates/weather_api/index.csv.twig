@@ -1,0 +1,8 @@
+{% autoescape false %}
+
+place,country,date,celsius,fahrenheit,overcast,rain,wind
+{% for f in forecasts %}
+{{ place }},{{ country }},{{ f.getDate().format('Y-m-d') }},{{ f.getTemperature() }},{{ f.getFahrenheit() }},{{ f.getOvercast() }},{{ f.getRain() }},{{ f.getWind() }}
+{% endfor %}
+
+{% endautoescape %}

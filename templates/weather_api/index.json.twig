@@ -1,0 +1,16 @@
+{
+    "place": "{{ place }}",
+    "country": "{{ country }}",
+    "forecasts": [
+        {% for f in forecasts %}
+        {
+            "date": "{{ f.getDate().format('Y-m-d') }}",
+            "celsius": "{{ f.getTemperature() }}",
+            "fahrenheit": "{{ f.getFahrenheit() }}",
+            "overcast": "{{ f.getOvercast() }}",
+            "rain": "{{ f.getRain() }}",
+            "wind": "{{ f.getWind() }}"
+        },
+        {% endfor %}
+    ]
+}

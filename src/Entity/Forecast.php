@@ -62,16 +62,21 @@ class Forecast
         return $this;
     }
 
-    public function getTemperature(): ?string
+    public function getTemperature(): ?int
     {
         return $this->temperature;
     }
 
-    public function setTemperature(string $temperature): static
+    public function setTemperature(int $temperature): static
     {
         $this->temperature = $temperature;
 
         return $this;
+    }
+
+    public function getFahrenheit(): ?float
+    {
+        return ($this->temperature * 9 / 5) + 32;
     }
 
     public function getOvercast(): ?string
